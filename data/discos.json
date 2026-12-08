@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "nome": "Clube da Esquina",
+    "artista": "Milton Nascimento & Lô Borges",
+    "preco": 249.9,
+    "anoLancamento": 1972,
+    "rotacaoRpm": 33,
+    "genero": "MPB / Rock Progressivo"
+  },
+  {
+    "id": 2,
+    "nome": "The Dark Side of the Moon",
+    "artista": "Pink Floyd",
+    "preco": 289.0,
+    "anoLancamento": 1973,
+    "rotacaoRpm": 33,
+    "genero": "Rock Psicodélico"
+  },
+  {
+    "id": 3,
+    "nome": "Racional Vol. 1",
+    "artista": "Tim Maia",
+    "preco": 320.0,
+    "anoLancamento": 1975,
+    "rotacaoRpm": 33,
+    "genero": "Soul / Funk"
+  },
+  {
+    "id": 4,
+    "nome": "Acabou Chorare",
+    "artista": "Novos Baianos",
+    "preco": 219.5,
+    "anoLancamento": 1972,
+    "rotacaoRpm": 33,
+    "genero": "MPB / Samba-Rock"
+  },
+  {
+    "id": 5,
+    "nome": "Kind of Blue",
+    "artista": "Miles Davis",
+    "preco": 259.9,
+    "anoLancamento": 1959,
+    "rotacaoRpm": 33,
+    "genero": "Jazz"
+  },
+  {
+    "id": 6,
+    "nome": "Billie Jean (Single 7\")",
+    "artista": "Michael Jackson",
+    "preco": 115.0,
+    "anoLancamento": 1983,
+    "rotacaoRpm": 45,
+    "genero": "Pop / Funk"
+  }
+]
