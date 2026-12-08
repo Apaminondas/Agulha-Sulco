@@ -1,0 +1,22 @@
+{
+  "name": "agulha-e-sulco-api",
+  "version": "1.0.0",
+  "description": "API REST em Node.js/Express para a Loja de Discos de Vinil Agulha & Sulco — Atividade Final de Desenvolvimento Web Back-End (UEPB)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "api-rest",
+    "vinil",
+    "uepb"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0"
+  }
+}
