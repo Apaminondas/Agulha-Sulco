@@ -1,0 +1,163 @@
+{
+  "info": {
+    "name": "Agulha & Sulco — Loja de Vinis (UEPB)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. GET /discos (200 - Listagem)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/discos"
+      }
+    },
+    {
+      "name": "2. GET /discos/1 (200 - Busca por ID)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/discos/1"
+      }
+    },
+    {
+      "name": "3. GET /discos/abc (400 - Bloqueio validarId)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/discos/abc"
+      }
+    },
+    {
+      "name": "4. GET /discos/999 (404 - Não encontrado)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/discos/999"
+      }
+    },
+    {
+      "name": "5. POST /discos (201 - Cadastro válido)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Construção\",\n  \"artista\": \"Chico Buarque\",\n  \"preco\": 239.9,\n  \"anoLancamento\": 1971,\n  \"rotacaoRpm\": 33,\n  \"genero\": \"MPB\"\n}"
+        },
+        "url": "http://localhost:3000/discos"
+      }
+    },
+    {
+      "name": "6. POST /discos (400 - Bloqueio validarItemPadrao)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"\",\n  \"artista\": \"Chico Buarque\",\n  \"preco\": -10,\n  \"anoLancamento\": 1971,\n  \"rotacaoRpm\": 33\n}"
+        },
+        "url": "http://localhost:3000/discos"
+      }
+    },
+    {
+      "name": "7. POST /discos (400 - Bloqueio validarRegrasVinil)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Disco Inválido\",\n  \"artista\": \"Teste\",\n  \"preco\": 150,\n  \"anoLancamento\": 1971,\n  \"rotacaoRpm\": 99\n}"
+        },
+        "url": "http://localhost:3000/discos"
+      }
+    },
+    {
+      "name": "8. PUT /discos/1 (200 - Edição válida)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Clube da Esquina (Edição Especial)\",\n  \"artista\": \"Milton Nascimento & Lô Borges\",\n  \"preco\": 269.9,\n  \"anoLancamento\": 1972,\n  \"rotacaoRpm\": 33,\n  \"genero\": \"MPB / Rock Progressivo\"\n}"
+        },
+        "url": "http://localhost:3000/discos/1"
+      }
+    },
+    {
+      "name": "9. DELETE /discos/7 (200 - Exclusão)",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:3000/discos/7"
+      }
+    },
+    {
+      "name": "10. POST /usuarios (201 - Cadastro de integrante)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Novo Integrante\",\n  \"email\": \"novo.integrante@uepb.edu.br\",\n  \"senha\": \"123456\"\n}"
+        },
+        "url": "http://localhost:3000/usuarios"
+      }
+    },
+    {
+      "name": "11. POST /usuarios (400 - E-mail sem @)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Teste\",\n  \"email\": \"emailinvalido.com\",\n  \"senha\": \"123456\"\n}"
+        },
+        "url": "http://localhost:3000/usuarios"
+      }
+    },
+    {
+      "name": "12. POST /usuarios (409 - E-mail duplicado)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Integrante 1\",\n  \"email\": \"integrante1@uepb.edu.br\",\n  \"senha\": \"123456\"\n}"
+        },
+        "url": "http://localhost:3000/usuarios"
+      }
+    },
+    {
+      "name": "13. POST /login (200 - Login válido)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"integrante1@uepb.edu.br\",\n  \"senha\": \"123456\"\n}"
+        },
+        "url": "http://localhost:3000/login"
+      }
+    },
+    {
+      "name": "14. POST /login (400 - Faltando senha)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"integrante1@uepb.edu.br\"\n}"
+        },
+        "url": "http://localhost:3000/login"
+      }
+    },
+    {
+      "name": "15. POST /login (401 - Senha incorreta)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"integrante1@uepb.edu.br\",\n  \"senha\": \"senhaerrada\"\n}"
+        },
+        "url": "http://localhost:3000/login"
+      }
+    }
+  ]
+}
