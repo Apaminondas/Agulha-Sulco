@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agulha &amp; Sulco — Loja de Discos de Vinil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="vinyl-mark" aria-hidden="true">
+          <span class="vinyl-label"></span>
+        </div>
+        <div>
+          <h1>Agulha &amp; Sulco</h1>
+          <p class="subtitle">Acervo Analógico &bull; Loja de Discos de Vinil</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Seções">
+        <button class="tab-btn active" data-tab="catalogo">Catálogo</button>
+        <button class="tab-btn" data-tab="conta">Conta &amp; Login</button>
+      </nav>
+
+      <div id="user-pill" class="user-pill hidden">
+        <span class="user-dot"></span>
+        <span id="user-pill-name"></span>
+        <button id="btn-logout" class="link-btn" type="button">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- ABA CATÁLOGO -->
+    <section id="tab-catalogo" class="tab-panel active">
+      <div class="hero-strip">
+        <div>
+          <span class="eyebrow">API REST &bull; /discos</span>
+          <h2>Acervo de Vinis Selecionados</h2>
+          <p>
+            Gerencie discos de 33, 45 e 78 RPM com persistência em JSON e validação de regras de negócio no servidor.
+          </p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box">
+            <span class="stat-label">Discos no acervo</span>
+            <strong id="stat-total" class="stat-value">0</strong>
+          </div>
+          <button id="btn-novo-disco" class="btn btn-primary" type="button">
+            + Cadastrar Disco
+          </button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-group">
+          <input
+            id="filtro-texto"
+            type="search"
+            placeholder="Filtrar por título, artista ou gênero..."
+            aria-label="Filtrar discos"
+          />
+        </div>
+
+        <form id="form-busca-id" class="id-search-group">
+          <input
+            id="input-busca-id"
+            type="text"
+            placeholder="Buscar por ID (ex: 1)"
+            aria-label="Buscar disco por ID"
+          />
+          <button class="btn btn-secondary" type="submit">GET /:id</button>
+          <button id="btn-limpar-id" class="btn btn-ghost hidden" type="button">Ver todos</button>
+        </form>
+      </div>
+
+      <div id="discos-grid" class="discos-grid" aria-live="polite"></div>
+
+      <div id="empty-state" class="empty-state hidden">
+        <h3>Nenhum disco encontrado</h3>
+        <p>Tente outro filtro ou cadastre um novo disco no acervo.</p>
+      </div>
+    </section>
+
+    <!-- ABA CONTA & LOGIN -->
+    <section id="tab-conta" class="tab-panel">
+      <div class="hero-strip compact">
+        <div>
+          <span class="eyebrow">Autenticação &bull; /usuarios &amp; /login</span>
+          <h2>Acesso dos Integrantes &amp; Clientes</h2>
+          <p>
+            Cadastre novos usuários em <code>data/usuarios.json</code> ou teste o login sem exposição de senha.
+          </p>
+        </div>
+      </div>
+
+      <div class="auth-grid">
+        <article class="card auth-card">
+          <h3>Entrar na Conta</h3>
+          <p class="card-desc">Envia <code>POST /login</code> com validação de campos obrigatórios.</p>
+
+          <form id="form-login" novalidate>
+            <label class="field">
+              <span>E-mail</span>
+              <input id="login-email" type="email" placeholder="integrante1@uepb.edu.br" />
+            </label>
+            <label class="field">
+              <span>Senha</span>
+              <input id="login-senha" type="password" placeholder="••••••" />
+            </label>
+            <button class="btn btn-primary full" type="submit">Fazer Login</button>
+          </form>
+
+          <div id="login-resultado" class="api-feedback hidden"></div>
+        </article>
+
+        <article class="card auth-card">
+          <h3>Cadastrar Usuário</h3>
+          <p class="card-desc">Envia <code>POST /usuarios</code> (bloqueia e-mail sem <code>@</code> ou duplicado).</p>
+
+          <form id="form-cadastro-usuario" novalidate>
+            <label class="field">
+              <span>Nome completo</span>
+              <input id="cad-nome" type="text" placeholder="Seu Nome Completo" />
+            </label>
+            <label class="field">
+              <span>E-mail</span>
+              <input id="cad-email" type="email" placeholder="voce@uepb.edu.br" />
+            </label>
+            <label class="field">
+              <span>Senha</span>
+              <input id="cad-senha" type="password" placeholder="Crie uma senha" />
+            </label>
+            <button class="btn btn-secondary full" type="submit">Criar Conta</button>
+          </form>
+
+          <div id="cadastro-resultado" class="api-feedback hidden"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL CADASTRAR / EDITAR DISCO -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <span id="modal-eyebrow" class="eyebrow">POST /discos</span>
+          <h3 id="modal-titulo">Cadastrar Novo Disco</h3>
+        </div>
+        <button id="btn-fechar-modal" class="icon-btn" type="button" aria-label="Fechar">&times;</button>
+      </div>
+
+      <form id="form-disco" novalidate>
+        <input type="hidden" id="disco-id" />
+
+        <div class="form-row">
+          <label class="field">
+            <span>Título do Disco *</span>
+            <input id="disco-nome" type="text" placeholder="Ex: Construção" />
+          </label>
+          <label class="field">
+            <span>Artista / Banda *</span>
+            <input id="disco-artista" type="text" placeholder="Ex: Chico Buarque" />
+          </label>
+        </div>
+
+        <div class="form-row three">
+          <label class="field">
+            <span>Preço (R$) *</span>
+            <input id="disco-preco" type="number" step="0.01" placeholder="229.90" />
+          </label>
+          <label class="field">
+            <span>Ano (1948–atual) *</span>
+            <input id="disco-ano" type="number" placeholder="1971" />
+          </label>
+          <label class="field">
+            <span>Rotação (RPM) *</span>
+            <select id="disco-rpm">
+              <option value="33">33 RPM (LP)</option>
+              <option value="45">45 RPM (Single)</option>
+              <option value="78">78 RPM (Relíquia)</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Gênero musical</span>
+          <input id="disco-genero" type="text" placeholder="Ex: MPB, Jazz, Rock Clássico" />
+        </label>
+
+        <p class="rule-hint">
+          Regra do tema (<code>validarRegrasVinil</code>): exige artista preenchido, ano entre 1948 e o ano atual, e rotação válida (33, 45 ou 78 RPM).
+        </p>
+
+        <div class="modal-actions">
+          <button id="btn-cancelar-modal" class="btn btn-ghost" type="button">Cancelar</button>
+          <button id="btn-salvar-disco" class="btn btn-primary" type="submit">Salvar Disco</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast-container" class="toast-container" aria-live="assertive"></div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Agulha &amp; Sulco &mdash; Atividade Final de Desenvolvimento Web Back-End (UEPB)</span>
+      <span class="mono">Node.js + Express + JSON</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
