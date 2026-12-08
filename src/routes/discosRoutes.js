@@ -12,13 +12,13 @@ const {
 
 const router = express.Router();
 
-// GET /discos — Listagem de todos os discos
+// GET /discos — lista todos os discos salvos em data/discos.json
 router.get('/', verificarArquivo, (req, res) => {
   const discos = lerJson(DISCOS_FILE);
   return res.status(200).json(discos);
 });
 
-// GET /discos/:id — Busca de disco por ID
+// GET /discos/:id — busca um disco especifico pelo ID numerico
 router.get('/:id', validarId, verificarArquivo, (req, res) => {
   const discos = lerJson(DISCOS_FILE);
   const disco = discos.find((item) => Number(item.id) === req.idNumerico);
@@ -33,11 +33,12 @@ router.get('/:id', validarId, verificarArquivo, (req, res) => {
   return res.status(200).json(disco);
 });
 
-// POST /discos — Cadastro de novo disco de vinil
+// POST /discos — cadastra um novo disco passando primeiro pelas duas validacoes
 router.post('/', validarItemPadrao, validarRegrasVinil, (req, res) => {
   const discos = lerJson(DISCOS_FILE);
   const { nome, artista, preco, anoLancamento, rotacaoRpm, genero } = req.body;
 
+  // Monta o novo objeto gerando o ID automaticamente
   const novoDisco = {
     id: gerarProximoId(discos),
     nome,
@@ -54,7 +55,7 @@ router.post('/', validarItemPadrao, validarRegrasVinil, (req, res) => {
   return res.status(201).json(novoDisco);
 });
 
-// PUT /discos/:id — Edição de disco existente
+// PUT /discos/:id — atualiza um disco existente encadeando ID + validacao padrao + regras do tema
 router.put('/:id', validarId, validarItemPadrao, validarRegrasVinil, (req, res) => {
   const discos = lerJson(DISCOS_FILE);
   const indice = discos.findIndex((item) => Number(item.id) === req.idNumerico);
@@ -67,6 +68,8 @@ router.put('/:id', validarId, validarItemPadrao, validarRegrasVinil, (req, res) 
   }
 
   const { nome, artista, preco, anoLancamento, rotacaoRpm, genero } = req.body;
+
+  // Mantem o mesmo ID e preserva o genero antigo caso nao venha na requisicao
   const discoAtualizado = {
     id: req.idNumerico,
     nome,
@@ -83,7 +86,7 @@ router.put('/:id', validarId, validarItemPadrao, validarRegrasVinil, (req, res) 
   return res.status(200).json(discoAtualizado);
 });
 
-// DELETE /discos/:id — Exclusão de disco por ID
+// DELETE /discos/:id — remove o disco do JSON e devolve o item removido como confirmacao
 router.delete('/:id', validarId, (req, res) => {
   const discos = lerJson(DISCOS_FILE);
   const indice = discos.findIndex((item) => Number(item.id) === req.idNumerico);

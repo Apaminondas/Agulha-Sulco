@@ -1,5 +1,8 @@
+// Regras especificas do nosso tema (Loja de Discos de Vinil):
+// - discos de vinil existem nas rotacoes padrao 33, 45 e 78 RPM
+// - o primeiro LP moderno de vinil foi lancado em 1948
 const ROTACOES_VALIDAS = [33, 45, 78];
-const ANO_MINIMO_VINIL = 1948; // Ano do lançamento do primeiro LP moderno de vinil
+const ANO_MINIMO_VINIL = 1948;
 
 function validarRegrasVinil(req, res, next) {
   const { artista, anoLancamento, rotacaoRpm } = req.body || {};
@@ -12,6 +15,7 @@ function validarRegrasVinil(req, res, next) {
     });
   }
 
+  // Garante que o ano seja um inteiro dentro da historia real dos discos de vinil
   const anoNumero = Number(anoLancamento);
   if (
     anoLancamento === undefined ||
@@ -27,6 +31,7 @@ function validarRegrasVinil(req, res, next) {
     });
   }
 
+  // Impede cadastrar rotacoes que nao existem em toca-discos
   const rpmNumero = Number(rotacaoRpm);
   if (
     rotacaoRpm === undefined ||
@@ -40,6 +45,7 @@ function validarRegrasVinil(req, res, next) {
     });
   }
 
+  // Deixa os dados limpos para salvar no discos.json
   req.body.artista = artista.trim();
   req.body.anoLancamento = anoNumero;
   req.body.rotacaoRpm = rpmNumero;

@@ -1,8 +1,10 @@
+// Como o front-end e servido pelo proprio Express, usamos caminho relativo para a API
 const API_BASE = '';
 
+// Guarda a lista atual de discos em memoria para facilitar o filtro instantaneo
 let discosCache = [];
 
-// Elementos DOM
+// Referencias principais do DOM (catalogo e busca)
 const discosGrid = document.getElementById('discos-grid');
 const emptyState = document.getElementById('empty-state');
 const statTotal = document.getElementById('stat-total');
@@ -11,7 +13,7 @@ const formBuscaId = document.getElementById('form-busca-id');
 const inputBuscaId = document.getElementById('input-busca-id');
 const btnLimparId = document.getElementById('btn-limpar-id');
 
-// Modal
+// Referencias do modal de cadastro e edicao
 const modalBackdrop = document.getElementById('modal-backdrop');
 const modalTitulo = document.getElementById('modal-titulo');
 const modalEyebrow = document.getElementById('modal-eyebrow');
@@ -24,7 +26,7 @@ const discoAnoInput = document.getElementById('disco-ano');
 const discoRpmInput = document.getElementById('disco-rpm');
 const discoGeneroInput = document.getElementById('disco-genero');
 
-// Auth
+// Referencias da aba de autenticacao (login e cadastro de usuario)
 const formLogin = document.getElementById('form-login');
 const formCadastroUsuario = document.getElementById('form-cadastro-usuario');
 const loginResultado = document.getElementById('login-resultado');
@@ -35,6 +37,7 @@ const btnLogout = document.getElementById('btn-logout');
 
 const toastContainer = document.getElementById('toast-container');
 
+// Exibe notificacoes rapidas no canto inferior direito com o status retornado pela API
 function mostrarToast(mensagem, tipo = 'ok') {
   const toast = document.createElement('div');
   toast.className = `toast ${tipo}`;
@@ -46,6 +49,7 @@ function mostrarToast(mensagem, tipo = 'ok') {
   }, 4200);
 }
 
+// Formata valores numericos para o padrao brasileiro de moeda (R$)
 function formatarMoeda(valor) {
   return Number(valor).toLocaleString('pt-BR', {
     style: 'currency',
@@ -53,6 +57,7 @@ function formatarMoeda(valor) {
   });
 }
 
+// Evita injecao de HTML ao montar os cards dinamicamente com dados do JSON
 function escaparHtml(texto) {
   return String(texto ?? '')
     .replace(/&/g, '&amp;')
@@ -61,7 +66,7 @@ function escaparHtml(texto) {
     .replace(/"/g, '&quot;');
 }
 
-// Navegação por abas
+// Alterna entre as abas "Catalogo" e "Conta & Login"
 document.querySelectorAll('.tab-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
@@ -71,7 +76,7 @@ document.querySelectorAll('.tab-btn').forEach((btn) => {
   });
 });
 
-// Carregar catálogo (GET /discos)
+// Busca todos os discos na API (GET /discos) e atualiza a tela
 async function carregarDiscos() {
   try {
     const res = await fetch(`${API_BASE}/discos`);
@@ -91,6 +96,7 @@ async function carregarDiscos() {
   }
 }
 
+// Desenha os cards do catalogo na grade
 function renderizarDiscos(lista) {
   discosGrid.innerHTML = '';
 
@@ -134,7 +140,7 @@ function renderizarDiscos(lista) {
   });
 }
 
-// Filtro local em tempo real
+// Filtra o cache local conforme o usuario digita na barra de busca
 filtroTexto.addEventListener('input', () => {
   const termo = filtroTexto.value.trim().toLowerCase();
   if (!termo) {
@@ -151,7 +157,7 @@ filtroTexto.addEventListener('input', () => {
   renderizarDiscos(filtrados);
 });
 
-// Busca por ID (GET /discos/:id)
+// Consulta um disco diretamente na rota GET /discos/:id (tambem serve para testar 400 e 404)
 formBuscaId.addEventListener('submit', async (e) => {
   e.preventDefault();
   const id = inputBuscaId.value.trim();
@@ -182,7 +188,7 @@ btnLimparId.addEventListener('click', () => {
   carregarDiscos();
 });
 
-// Ações dos cards (Editar / Excluir)
+// Usa delegacao de eventos na grade para tratar os botoes "Editar" e "Excluir" de cada card
 discosGrid.addEventListener('click', async (e) => {
   const btn = e.target.closest('button[data-acao]');
   if (!btn) return;
@@ -216,7 +222,7 @@ discosGrid.addEventListener('click', async (e) => {
   }
 });
 
-// Modal helpers
+// Abre o modal limpo para cadastrar um novo disco (POST /discos)
 function abrirModalCadastro() {
   discoIdInput.value = '';
   formDisco.reset();
@@ -227,6 +233,7 @@ function abrirModalCadastro() {
   discoNomeInput.focus();
 }
 
+// Preenche o modal com os dados atuais para editar um disco (PUT /discos/:id)
 function abrirModalEdicao(disco) {
   discoIdInput.value = disco.id;
   discoNomeInput.value = disco.nome;
@@ -252,7 +259,7 @@ modalBackdrop.addEventListener('click', (e) => {
   if (e.target === modalBackdrop) fecharModal();
 });
 
-// Submit Cadastro / Edição
+// Envia o formulario do modal tanto para POST (novo) quanto para PUT (edicao)
 formDisco.addEventListener('submit', async (e) => {
   e.preventDefault();
 
@@ -277,6 +284,7 @@ formDisco.addEventListener('submit', async (e) => {
     });
     const dados = await res.json();
 
+    // Se algum middleware barrar (400), mostramos a mensagem exata do back-end
     if (!res.ok) {
       mostrarToast(`[${res.status}] ${dados.erro} ${dados.detalhe || ''}`, 'err');
       return;
@@ -293,7 +301,7 @@ formDisco.addEventListener('submit', async (e) => {
   }
 });
 
-// Login (POST /login)
+// Login de usuario via POST /login
 formLogin.addEventListener('submit', async (e) => {
   e.preventDefault();
   const payload = {
@@ -334,7 +342,7 @@ btnLogout.addEventListener('click', () => {
   mostrarToast('Sessão encerrada.', 'ok');
 });
 
-// Cadastro de Usuário (POST /usuarios)
+// Cadastro de novo usuario via POST /usuarios
 formCadastroUsuario.addEventListener('submit', async (e) => {
   e.preventDefault();
   const payload = {
@@ -368,5 +376,5 @@ formCadastroUsuario.addEventListener('submit', async (e) => {
   }
 });
 
-// Inicialização
+// Carrega o catalogo assim que a pagina abre
 carregarDiscos();

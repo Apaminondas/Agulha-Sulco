@@ -1,3 +1,4 @@
+// Bloqueia qualquer :id que nao seja um numero inteiro positivo (ex: /discos/abc)
 function validarId(req, res, next) {
   const { id } = req.params;
 
@@ -8,6 +9,7 @@ function validarId(req, res, next) {
     });
   }
 
+  // Ja deixa o ID convertido para numero disponivel para a rota
   req.idNumerico = Number(id);
   next();
 }

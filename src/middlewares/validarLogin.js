@@ -1,3 +1,4 @@
+// Garante que tanto o e-mail quanto a senha vieram preenchidos no POST /login
 function validarLogin(req, res, next) {
   const { email, senha } = req.body || {};
 

@@ -1,5 +1,7 @@
+// Nome do projeto exibido no log de toda requisicao recebida pela API
 const NOME_PROJETO = 'Agulha & Sulco — Loja de Vinis';
 
+// Middleware global para acompanhar no terminal tudo que chega no servidor
 function loggerGlobal(req, res, next) {
   const agora = new Date();
   const horario = agora.toLocaleString('pt-BR', {

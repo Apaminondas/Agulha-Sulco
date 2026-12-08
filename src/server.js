@@ -9,19 +9,19 @@ const usuariosRoutes = require('./routes/usuariosRoutes');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Middlewares globais obrigatórios
+// 1. Middlewares globais: liberam CORS, leem JSON do body e registram o log no terminal
 app.use(cors());
 app.use(express.json());
 app.use(loggerGlobal);
 
-// Front-end estático (bônus)
+// 2. Serve os arquivos do front-end diretamente na raiz (http://localhost:3000)
 app.use(express.static(path.join(__dirname, '..', 'public')));
 
-// Rotas da API
+// 3. Registra os grupos de rotas da API
 app.use('/discos', discosRoutes);
 app.use('/', usuariosRoutes);
 
-// Tratamento para JSON malformado no corpo da requisição
+// 4. Tratamento de erros globais (como JSON quebrado enviado pelo cliente)
 app.use((err, req, res, next) => {
   if (err && err.type === 'entity.parse.failed') {
     return res.status(400).json({
@@ -29,12 +29,14 @@ app.use((err, req, res, next) => {
       detalhe: 'Verifique a sintaxe do JSON enviado.',
     });
   }
+
   console.error(`[${NOME_PROJETO}] Erro interno:`, err);
   return res.status(500).json({
     erro: 'Erro interno do servidor.',
   });
 });
 
+// Sobe o servidor na porta configurada
 app.listen(PORT, () => {
   console.log('====================================================');
   console.log(`  ${NOME_PROJETO}`);

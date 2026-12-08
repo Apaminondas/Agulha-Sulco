@@ -1,6 +1,7 @@
 const fs = require('fs');
 const { DISCOS_FILE } = require('../utils/jsonStorage');
 
+// Antes de tentar ler o catalogo, garante que o arquivo realmente existe no disco
 function verificarArquivo(req, res, next) {
   if (!fs.existsSync(DISCOS_FILE)) {
     return res.status(500).json({
@@ -8,6 +9,7 @@ function verificarArquivo(req, res, next) {
       detalhe: 'O arquivo data/discos.json não existe no disco.',
     });
   }
+
   next();
 }
 

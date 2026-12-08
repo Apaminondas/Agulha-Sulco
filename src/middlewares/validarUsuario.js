@@ -1,3 +1,4 @@
+// Valida os campos obrigatorios no cadastro de usuario (POST /usuarios)
 function validarUsuario(req, res, next) {
   const { nome, email, senha } = req.body || {};
 
@@ -8,6 +9,7 @@ function validarUsuario(req, res, next) {
     });
   }
 
+  // Checagem simples para barrar e-mails sem "@"
   if (typeof email !== 'string' || email.trim().length === 0 || !email.includes('@')) {
     return res.status(400).json({
       erro: 'Campo obrigatório inválido: email.',
@@ -22,6 +24,7 @@ function validarUsuario(req, res, next) {
     });
   }
 
+  // Salva o e-mail sempre em minusculas para evitar duplicidade por caixa alta/baixa
   req.body.nome = nome.trim();
   req.body.email = email.trim().toLowerCase();
   req.body.senha = senha.trim();
