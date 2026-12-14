@@ -118,7 +118,7 @@
         "header": [{ "key": "Content-Type", "value": "application/json" }],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"nome\": \"Integrante 1\",\n  \"email\": \"integrante1@uepb.edu.br\",\n  \"senha\": \"123456\"\n}"
+          "raw": "{\n  \"nome\": \"Integrante 1\",\n  \"email\": \"apaminondas.lima@aluno.uepb.edu.br\",\n  \"senha\": \"123456\"\n}"
         },
         "url": "http://localhost:3000/usuarios"
       }
@@ -130,7 +130,7 @@
         "header": [{ "key": "Content-Type", "value": "application/json" }],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"email\": \"integrante1@uepb.edu.br\",\n  \"senha\": \"123456\"\n}"
+          "raw": "{\n  \"email\": \"apaminondas.lima@aluno.uepb.edu.br\",\n  \"senha\": \"123456\"\n}"
         },
         "url": "http://localhost:3000/login"
       }
@@ -142,7 +142,7 @@
         "header": [{ "key": "Content-Type", "value": "application/json" }],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"email\": \"integrante1@uepb.edu.br\"\n}"
+          "raw": "{\n  \"email\": \"apaminondas.lima@aluno.uepb.edu.br\"\n}"
         },
         "url": "http://localhost:3000/login"
       }
@@ -154,7 +154,7 @@
         "header": [{ "key": "Content-Type", "value": "application/json" }],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"email\": \"integrante1@uepb.edu.br\",\n  \"senha\": \"senhaerrada\"\n}"
+          "raw": "{\n  \"email\": \"apaminondas.lima@aluno.uepb.edu.br\",\n  \"senha\": \"senhaerrada\"\n}"
         },
         "url": "http://localhost:3000/login"
       }

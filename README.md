@@ -29,11 +29,8 @@ O projeto inclui um front-end completo integrado à API REST (servido em `http:/
 
 ## Integrantes do Grupo
 
-> **Atenção antes de entregar:** substitua os nomes abaixo pelos nomes completos dos integrantes do grupo e atualize também o arquivo [`data/usuarios.json`](data/usuarios.json) para que todos os integrantes constem cadastrados.
-
-- Integrante 1 — *(Substituir pelo Nome Completo)*
-- Integrante 2 — *(Substituir pelo Nome Completo)*
-- Integrante 3 — *(Substituir pelo Nome Completo)*
+- **Apaminondas de Moura Lima Neto** — Matrícula: `2025206510038` — `apaminondas.lima@aluno.uepb.edu.br`
+- **Paulo Sales** — Matrícula: `2025206510040` — `Paulo.sales@aluno.uepb.edu.br`
 
 ---
 
@@ -125,7 +122,7 @@ O projeto inclui um front-end completo integrado à API REST (servido em `http:/
 ### `POST /login` — Sucesso (`200`)
 ```json
 {
-  "email": "integrante1@uepb.edu.br",
+  "email": "apaminondas.lima@aluno.uepb.edu.br",
   "senha": "123456"
 }
 ```

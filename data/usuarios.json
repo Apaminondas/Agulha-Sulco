@@ -1,20 +1,16 @@
 [
   {
     "id": 1,
-    "nome": "Integrante 1 (Substituir pelo Nome Completo)",
-    "email": "integrante1@uepb.edu.br",
+    "nome": "Apaminondas de Moura Lima Neto",
+    "matricula": "2025206510038",
+    "email": "apaminondas.lima@aluno.uepb.edu.br",
     "senha": "123456"
   },
   {
     "id": 2,
-    "nome": "Integrante 2 (Substituir pelo Nome Completo)",
-    "email": "integrante2@uepb.edu.br",
-    "senha": "123456"
-  },
-  {
-    "id": 3,
-    "nome": "Integrante 3 (Substituir pelo Nome Completo)",
-    "email": "integrante3@uepb.edu.br",
+    "nome": "Paulo Sales",
+    "matricula": "2025206510040",
+    "email": "Paulo.sales@aluno.uepb.edu.br",
     "senha": "123456"
   }
 ]
