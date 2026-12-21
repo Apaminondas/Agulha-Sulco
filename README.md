@@ -31,7 +31,7 @@ O projeto inclui um front-end completo integrado à API REST (servido em `http:/
 
 - **Apaminondas de Moura Lima Neto** — Matrícula: `2025206510038` — `apaminondas.lima@aluno.uepb.edu.br`
 - **Paulo Sales** — Matrícula: `2025206510040` — `Paulo.sales@aluno.uepb.edu.br`
-
+- **Daniele Laís Reis da Silva** - `2025206510077` - `d.lais@aluno.uepb.edu.br`
 ---
 
 ## Tecnologias Utilizadas
